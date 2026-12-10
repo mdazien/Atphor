@@ -1,0 +1,7 @@
+atphor_vault/
+__pycache__/
+*.html
+*.pdf
+screenshots/
+build_atphor.py
+patch_security.py
