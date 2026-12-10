@@ -1,7 +1,11 @@
 atphor_vault/
 __pycache__/
+*.pyc
+*.tmp
 *.html
 *.pdf
 screenshots/
+HCET_Logo.*
 build_atphor.py
 patch_security.py
+make_report.py

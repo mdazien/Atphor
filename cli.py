@@ -5,8 +5,6 @@ Interactive Command-Line Interface for Atphor.
 Run: python cli.py
 """
 
-import getpass
-
 from crypto_engine import decrypt_message, encrypt_message, make_key
 from history_store import HistoryStore
 
@@ -22,14 +20,16 @@ def main() -> None:
         try:
             if choice == "1":
                 msg = input("Enter message: ")
-                key = getpass.getpass("Enter Secret Key (or press Enter to generate): ").strip() or make_key()
+                key = input("Enter Secret Key (just press Enter to auto-generate): ").strip()
+                if not key:
+                    key = make_key()
                 token = encrypt_message(msg, key)
                 store.add("ENCRYPT", "OK", token)
                 print(f"\nEncrypted Message : {token}")
                 print(f"Secret Key (share securely, not saved): {key}")
             elif choice == "2":
                 token = input("Paste Encrypted Message (ATP1...): ").strip()
-                key = getpass.getpass("Enter Secret Key: ").strip()
+                key = input("Enter Secret Key: ").strip()
                 plain = decrypt_message(token, key)
                 store.add("DECRYPT", "OK", token)
                 print(f"\nVerified & Decrypted Message:\n{plain}")
